@@ -215,7 +215,7 @@ def run_evaluation(
             log_path=result.log_path,
         )
 
-    report = dataset.evaluate_sync(task, max_concurrency=1, progress=False)
+    report = dataset.evaluate_sync(task, max_concurrency=4, progress=True)
 
     rows = []
     for case in report.cases:

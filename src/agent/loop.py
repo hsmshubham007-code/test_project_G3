@@ -76,16 +76,21 @@ def run_agent(
     """Answers one question by looping between the model and the tools.
 
     ``model`` can be anything with a ``complete(messages)`` method — a real
-    Groq model, or a fake one in tests. Leave it out and a live Groq model
-    is built from the settings in ``.env``.
+    model, or a fake one in tests. Leave it out and a model is built from
+    the settings in ``.env`` (Groq by default, Ollama when
+    ``MODEL_PROVIDER=ollama``).
     """
     if not question or not question.strip():
         raise ValueError("Question cannot be empty.")
 
     if model is None:
-        from src.agent.model import GroqModel
+        from src.config import get_model_provider
+        from src.agent.model import GroqModel, OllamaModel
 
-        model = GroqModel()
+        if get_model_provider() == "ollama":
+            model = OllamaModel()
+        else:
+            model = GroqModel()
 
     cap = get_max_iterations(max_iterations)
     resolved_db = get_db_path(db_path)

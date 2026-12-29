@@ -2,9 +2,11 @@
 import json
 import os
 import time
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 
-from src.config import get_groq_model
+from src.config import get_groq_model, get_ollama_base_url, get_ollama_model
 
 TOOL_SCHEMAS = [
     {
@@ -160,3 +162,112 @@ class GroqModel:
                 )
             )
         return ModelResponse(content=message.content, tool_calls=tool_calls)
+
+
+class OllamaConfigurationError(RuntimeError):
+    """The local Ollama server or model is not available."""
+
+
+def _to_ollama_messages(messages: list[dict]) -> list[dict]:
+    """Turns the loop's OpenAI-style messages into Ollama's chat format."""
+    translated = []
+    for message in messages:
+        role = message.get("role")
+        if role == "tool":
+            translated.append({"role": "tool", "content": message.get("content") or ""})
+        elif role == "assistant" and message.get("tool_calls"):
+            tool_calls = []
+            for call in message["tool_calls"]:
+                function = call.get("function") or {}
+                raw_arguments = function.get("arguments")
+                if isinstance(raw_arguments, str):
+                    try:
+                        arguments = json.loads(raw_arguments or "{}")
+                    except json.JSONDecodeError:
+                        arguments = {"_raw_arguments": raw_arguments}
+                else:
+                    arguments = raw_arguments or {}
+                tool_calls.append(
+                    {"function": {"name": function.get("name"), "arguments": arguments}}
+                )
+            translated.append(
+                {
+                    "role": "assistant",
+                    "content": message.get("content") or "",
+                    "tool_calls": tool_calls,
+                }
+            )
+        else:
+            translated.append({"role": role, "content": message.get("content") or ""})
+    return translated
+
+
+def _urllib_transport(url: str, payload: dict, timeout: float = 300) -> dict:
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:500]
+        raise OllamaConfigurationError(
+            f"Ollama server at {url} returned HTTP {exc.code}: {detail}"
+        ) from exc
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise OllamaConfigurationError(
+            f"Could not reach the Ollama server at {url} ({exc}). "
+            "Is Ollama running? Start it with: ollama serve"
+        ) from exc
+
+
+class OllamaModel:
+    """The model running locally through Ollama; it needs no API key and has no quota."""
+
+    def __init__(
+        self,
+        model: str | None = None,
+        base_url: str | None = None,
+        transport=None,
+        timeout: float = 300,
+    ):
+        _load_dotenv()
+        self.model = get_ollama_model(model)
+        self.base_url = get_ollama_base_url(base_url)
+        self.timeout = timeout
+        self._transport = transport or (
+            lambda url, payload: _urllib_transport(url, payload, timeout=timeout)
+        )
+
+    def complete(self, messages: list[dict]) -> ModelResponse:
+        payload = {
+            "model": self.model,
+            "messages": _to_ollama_messages(messages),
+            "tools": TOOL_SCHEMAS,
+            "stream": False,
+            "options": {"temperature": 0},
+        }
+        data = self._transport(f"{self.base_url}/api/chat", payload)
+        if data.get("error"):
+            raise OllamaConfigurationError(
+                f"Ollama model {self.model!r} error: {data.get('error')}"
+            )
+        message = data.get("message") or {}
+        tool_calls: list[ToolCall] = []
+        for call in message.get("tool_calls") or []:
+            function = call.get("function") or {}
+            raw_arguments = function.get("arguments")
+            if isinstance(raw_arguments, str):
+                try:
+                    arguments = json.loads(raw_arguments or "{}")
+                except json.JSONDecodeError:
+                    arguments = {"_raw_arguments": raw_arguments}
+            else:
+                arguments = raw_arguments or {}
+            tool_calls.append(
+                ToolCall(name=function.get("name") or "", arguments=arguments)
+            )
+        return ModelResponse(content=message.get("content"), tool_calls=tool_calls)

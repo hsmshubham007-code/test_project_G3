@@ -1,33 +1,33 @@
 {
   "total": 24,
-  "correct_tool": 11,
-  "correct_answer": 7,
+  "correct_tool": 19,
+  "correct_answer": 12,
   "by_category": {
     "both": {
       "total": 6,
-      "correct_tool": 0,
-      "correct_answer": 0
+      "correct_tool": 1,
+      "correct_answer": 2
     },
     "database": {
       "total": 7,
       "correct_tool": 7,
-      "correct_answer": 6
+      "correct_answer": 5
     },
     "document": {
       "total": 7,
-      "correct_tool": 0,
-      "correct_answer": 0
+      "correct_tool": 7,
+      "correct_answer": 5
     },
     "neither": {
       "total": 4,
       "correct_tool": 4,
-      "correct_answer": 1
+      "correct_answer": 0
     }
   },
   "failure_taxonomy": {
-    "right-tool-wrong-answer": 4,
-    "wrong-tool": 13,
-    "error": 16
+    "right-tool-wrong-answer": 8,
+    "error": 12,
+    "wrong-tool": 5
   },
   "rows": [
     {
@@ -38,16 +38,15 @@
         "run_sql_readonly"
       ],
       "tools_used": [
-        "inspect_schema",
         "run_sql_readonly"
       ],
       "correct_tool": true,
       "expected_answer": "Customer C000001 is in DE (Germany) and belongs to the consumer segment.",
-      "answer": "**Customer ID:** C000001  \n**Country Code:** DE (Germany)  \n**Customer Segment:** consumer",
+      "answer": "Customer **C000001**:\n- **customer_id:** C000001\n- **country_code:** DE (Germany)\n- **customer_segment:** consumer",
       "correct_answer": true,
-      "steps": 3,
+      "steps": 2,
       "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T122849Z-7aa4458f.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133407Z-e708d611.jsonl"
     },
     {
       "id": "Q02",
@@ -57,16 +56,15 @@
         "run_sql_readonly"
       ],
       "tools_used": [
-        "inspect_schema",
         "run_sql_readonly"
       ],
       "correct_tool": true,
       "expected_answer": "Order O000002 has an order status of cancelled and uses USD.",
-      "answer": "**Order O000002**  \n- **order_status:** cancelled  \n- **currency:** USD  \n\n(These values are taken from the orders table where the order ID is stored as the zero‑padded identifier `O0000002`.)",
+      "answer": "Order **O0000002** has:\n- **order_status:** cancelled\n- **currency:** USD",
       "correct_answer": true,
-      "steps": 4,
+      "steps": 3,
       "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T122957Z-a48af7bc.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133407Z-41ce7dd2.jsonl"
     },
     {
       "id": "Q03",
@@ -76,16 +74,15 @@
         "run_sql_readonly"
       ],
       "tools_used": [
-        "inspect_schema",
         "run_sql_readonly"
       ],
       "correct_tool": true,
       "expected_answer": "Refund R000052 is linked to order O0000655 and payment PAY0000694 with the reason customer_return.",
-      "answer": "**Answer:**  \n- **Order ID:** O0000655  \n- **Payment ID:** PAY0000694  \n- **Refund reason:** customer_return  \n\nThese values come directly from the `refunds` table for refund `R000052`.",
-      "correct_answer": true,
-      "steps": 3,
-      "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123009Z-e24bf62a.jsonl"
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requested 1. Please try again in 6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "correct_answer": false,
+      "steps": 2,
+      "stop_reason": "error",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133407Z-3a3ade76.jsonl"
     },
     {
       "id": "Q04",
@@ -95,16 +92,15 @@
         "run_sql_readonly"
       ],
       "tools_used": [
-        "inspect_schema",
         "run_sql_readonly"
       ],
       "correct_tool": true,
       "expected_answer": "Product P00002 is Electronics Item 0002 in the electronics category.",
-      "answer": "**Product P00002**  \n- **Name:** Electronics Item 0002  \n- **Category:** electronics",
+      "answer": "Product **P00002** is:\n- **Product name:** Electronics Item 0002\n- **Category:** electronics",
       "correct_answer": true,
-      "steps": 3,
+      "steps": 2,
       "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123030Z-fc3e461a.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133407Z-8aa39288.jsonl"
     },
     {
       "id": "Q05",
@@ -118,11 +114,11 @@
       ],
       "correct_tool": true,
       "expected_answer": "Customer C0014671 placed order O000655 on 2023-03-20T04:11:35Z.",
-      "answer": "The order **O0000655** (the correctly zero‑padded ID) was placed by customer **C014671** on **2023‑03‑20 04:11:35 Z**.",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 3,
-      "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123049Z-e96126fb.jsonl"
+      "stop_reason": "error",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133409Z-78e0a5ee.jsonl"
     },
     {
       "id": "Q06",
@@ -136,11 +132,11 @@
       ],
       "correct_tool": true,
       "expected_answer": "Refund R000045 was issued for late_delivery on 2024-09-24T07:21:36Z.",
-      "answer": "**Refund R000045**  \n- **Reason:** late_delivery  \n- **Refunded at:** 2024‑09‑24T07:21:36Z",
+      "answer": "Refund **R000045** has:\n- **refund_reason:** late_delivery\n- **refunded_at:** 2024-09-24T07:21:36Z",
       "correct_answer": true,
       "steps": 2,
       "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123110Z-f1b2264a.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133431Z-9bcbb9e3.jsonl"
     },
     {
       "id": "Q07",
@@ -150,16 +146,15 @@
         "run_sql_readonly"
       ],
       "tools_used": [
-        "inspect_schema",
         "run_sql_readonly"
       ],
       "correct_tool": true,
       "expected_answer": "Customer C000054 was acquired via paid_search and belongs to the enterprise segment.",
-      "answer": "Customer **C000054** was acquired through the **paid_search** channel and belongs to the **enterprise** customer segment.",
+      "answer": "Customer C000054 was acquired through the **paid_search** channel and belongs to the **enterprise** segment.",
       "correct_answer": true,
-      "steps": 3,
+      "steps": 2,
       "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123123Z-2054d05b.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133437Z-9f8002d1.jsonl"
     },
     {
       "id": "Q08",
@@ -168,14 +163,16 @@
       "expected_tools": [
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Customers must return unused items in their original condition and packaging within 30 days of delivery.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
-      "correct_answer": false,
-      "steps": 1,
-      "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123144Z-ab2ff70d.jsonl"
+      "answer": "**30 days.** Under the Standard Return Policy, customers may return unused items in their original condition and packaging within 30 days of delivery (source: store_policy_documents.pdf).",
+      "correct_answer": true,
+      "steps": 2,
+      "stop_reason": "answered",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133500Z-986dac5d.jsonl"
     },
     {
       "id": "Q09",
@@ -184,14 +181,16 @@
       "expected_tools": [
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Damaged items must be reported within 7 days of delivery with photographic proof.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
-      "correct_answer": false,
-      "steps": 1,
-      "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123245Z-c53e49c3.jsonl"
+      "answer": "Customers have **7 days from delivery** to report items damaged in transit, and the claim must include **photographic proof** to qualify for a full refund or free replacement.\n\nSource: *store_policy_documents.pdf* — \"Damaged, Duplicate & Partial Refund Policy\": \"Claims for items damaged in transit must be reported within 7 days of delivery with photographic proof for a full refund or free replacement.\"",
+      "correct_answer": true,
+      "steps": 2,
+      "stop_reason": "answered",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133514Z-5427c6aa.jsonl"
     },
     {
       "id": "Q10",
@@ -200,14 +199,16 @@
       "expected_tools": [
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Orders are processed within 1–2 business days.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
-      "correct_answer": false,
-      "steps": 1,
-      "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123345Z-61a2101c.jsonl"
+      "answer": "**Orders are processed within 1–2 business days** before shipment.\n\nPer the Domestic & International Shipping Policy (Section 3) in `store_policy_documents.pdf`: \"Processing Time: Orders are processed within 1–2 business days.\" This applies across all five fulfillment regions (US, CA, GB, AU, DE).",
+      "correct_answer": true,
+      "steps": 2,
+      "stop_reason": "answered",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133535Z-a23ecaf5.jsonl"
     },
     {
       "id": "Q11",
@@ -216,14 +217,16 @@
       "expected_tools": [
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Home and Outdoors gear is covered for 6 months; normal wear and tear, misuse, accidental damage, and consumable Beauty products are excluded.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
-      "correct_answer": false,
-      "steps": 1,
-      "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123446Z-a194d423.jsonl"
+      "answer": "**Home & Outdoors gear is covered for 6 months** (against structural or mechanical defects), and the General Product Warranty **excludes normal wear and tear, misuse, accidental damage, and consumable Beauty products**.\n\nBoth details come from the \"General Product Warranty Policy\" section of `store_policy_documents.pdf`. For context, the same policy covers Electronics & Office Hardware for 1 year from the purchase date.",
+      "correct_answer": true,
+      "steps": 2,
+      "stop_reason": "answered",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133542Z-e321450b.jsonl"
     },
     {
       "id": "Q12",
@@ -232,14 +235,16 @@
       "expected_tools": [
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Commercial and Enterprise accounts receive a 2-year limited warranty on Office and Electronics items.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
-      "correct_answer": false,
-      "steps": 1,
-      "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123547Z-c66e4832.jsonl"
+      "answer": "**2 years.**\n\nPer the *Commercial & Enterprise Equipment Warranty* section (store_policy_documents.pdf):\n\n- Purchases made under **Small Business** (`small_business`) and **Enterprise** (`enterprise`) accounts receive commercial-grade coverage for **Office and Electronics** items.\n- **Coverage term:** a **2-year limited warranty** for standard workplace usage.\n- **Priority replacement:** verified defective business hardware qualifies for expedited replacement shipping to minimize operational downtime.\n\nFor comparison, the general product warranty (same document) covers Electronics & Office hardware for only **1 year** from purchase date — the 2-year commercial coverage applies specifically to Small Business and Enterprise accounts.",
+      "correct_answer": true,
+      "steps": 2,
+      "stop_reason": "answered",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133549Z-d798bdc9.jsonl"
     },
     {
       "id": "Q13",
@@ -248,14 +253,16 @@
       "expected_tools": [
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Only one promotional discount may be applied per line item, and refunds are strictly limited to the actual line_total paid after the discount.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
-      "steps": 1,
+      "steps": 2,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123648Z-b9e42466.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133602Z-2af8ab0c.jsonl"
     },
     {
       "id": "Q14",
@@ -264,14 +271,16 @@
       "expected_tools": [
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Orders containing 5 or more units (quantity of 5 or more) of a single SKU qualify for tiered line-item discounts.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
-      "steps": 1,
+      "steps": 3,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123749Z-ebcd8feb.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133609Z-479505eb.jsonl"
     },
     {
       "id": "Q15",
@@ -281,14 +290,16 @@
         "run_sql_readonly",
         "search_policies"
       ],
-      "tools_used": [],
+      "tools_used": [
+        "search_policies"
+      ],
       "correct_tool": false,
       "expected_answer": "Customer C000001 (DE) is responsible for any local import duties or customs fees not collected at checkout, as Germany is listed among the international regions (CA, GB, AU, DE).",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
-      "correct_answer": false,
-      "steps": 1,
-      "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123850Z-c3edd8c3.jsonl"
+      "answer": "**The customer is responsible.**\n\nAccording to the shipping policy (store_policy_documents.pdf, \"Domestic & International Shipping Policy\"):\n\n> \"Customs & Duties: International customers (CA, GB, AU, DE) are responsible for any local import duties or customs fees not collected at checkout.\"\n\nSince customer C000001 is located in DE (Germany), they are an international customer and are therefore responsible for any local import duties or customs fees that were not collected at checkout.",
+      "correct_answer": true,
+      "steps": 2,
+      "stop_reason": "answered",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133659Z-fa8398c3.jsonl"
     },
     {
       "id": "Q16",
@@ -298,14 +309,17 @@
         "run_sql_readonly",
         "search_policies"
       ],
-      "tools_used": [],
-      "correct_tool": false,
+      "tools_used": [
+        "run_sql_readonly",
+        "search_policies"
+      ],
+      "correct_tool": true,
       "expected_answer": "Because refund R000039 was for a damaged item on order O000485, the customer had to report the damage within 7 days of delivery and provide photographic proof.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
-      "correct_answer": false,
-      "steps": 1,
-      "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T123951Z-95b7211f.jsonl"
+      "answer": "**Answer: For a \"damaged\" refund, the policy requires photographic proof of the damage, and the claim must be reported within 7 days of delivery.**\n\n**Policy detail** (from `store_policy_documents.pdf`, Section 2 – Damaged, Duplicate & Partial Refund Policy):\n- **Evidence required:** photographic proof of the item being damaged in transit.\n- **Timeframe:** the claim must be reported **within 7 days of delivery**.\n- **Outcome:** meeting both conditions entitles the customer to a **full refund or a free replacement**.\n\n**Data confirmation:** Refund R000039 exists in the database — order O0000485, payment PAY0000514, reason \"damaged\", amount 71.44, refunded on 2025-10-31. Note that the database does not store the delivery date or the submitted evidence, so I can't verify from the data whether this specific refund met the 7-day window or included photos — only that the policy requirements above apply to it.",
+      "correct_answer": true,
+      "steps": 2,
+      "stop_reason": "answered",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133730Z-875f1b15.jsonl"
     },
     {
       "id": "Q17",
@@ -318,11 +332,11 @@
       "tools_used": [],
       "correct_tool": false,
       "expected_answer": "Because C000054 is an enterprise customer and P00002 is in the electronics category, the item receives a 2-year limited warranty with priority replacement shipping.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 1,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124051Z-67c797be.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133747Z-b70b1ccb.jsonl"
     },
     {
       "id": "Q18",
@@ -335,11 +349,11 @@
       "tools_used": [],
       "correct_tool": false,
       "expected_answer": "For late_delivery claims like refund R000045 on order O000560, the customer may receive a refund of the shipping_amount paid or a partial order credit.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 1,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124152Z-6dd93527.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133819Z-2e074ea7.jsonl"
     },
     {
       "id": "Q19",
@@ -352,11 +366,11 @@
       "tools_used": [],
       "correct_tool": false,
       "expected_answer": "No. P00005 belongs to the beauty category, and consumable Beauty products are explicitly excluded from the General Product Warranty Policy.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 1,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124253Z-2d58f28c.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133830Z-c6dcada1.jsonl"
     },
     {
       "id": "Q20",
@@ -369,11 +383,11 @@
       "tools_used": [],
       "correct_tool": false,
       "expected_answer": "As an affiliate-acquired small_business customer (C000004), they may apply their introductory discount code to their first completed order, subject to single-promo limits.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 1,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124354Z-460e0ebf.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133831Z-5c5b4d68.jsonl"
     },
     {
       "id": "Q21",
@@ -383,11 +397,11 @@
       "tools_used": [],
       "correct_tool": true,
       "expected_answer": "Cannot be answered from either source; neither the database nor the policy documents contain warehouse street addresses.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 1,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124455Z-2db4c7f0.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133847Z-3baaca28.jsonl"
     },
     {
       "id": "Q22",
@@ -397,11 +411,11 @@
       "tools_used": [],
       "correct_tool": true,
       "expected_answer": "Cannot be answered from either source; neither the database tables nor the policy documents record shipping carrier names.",
-      "answer": "I’m sorry, but the shipping carrier information (e.g., FedEx, UPS, DHL) is not available in either the database or the policy documents, so I can’t provide that detail.",
-      "correct_answer": true,
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "correct_answer": false,
       "steps": 1,
-      "stop_reason": "answered",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124556Z-e5ff993c.jsonl"
+      "stop_reason": "error",
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133920Z-d0d4c962.jsonl"
     },
     {
       "id": "Q23",
@@ -411,11 +425,11 @@
       "tools_used": [],
       "correct_tool": true,
       "expected_answer": "Cannot be answered from either source; neither the policy documents nor the database specify any restocking fee percentage.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 1,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124617Z-880a6946.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133931Z-67a9bb97.jsonl"
     },
     {
       "id": "Q24",
@@ -425,11 +439,11 @@
       "tools_used": [],
       "correct_tool": true,
       "expected_answer": "Cannot be answered from either source; the customers table only stores customer_id, created_at, country_code, acquisition_channel, and customer_segment, and the policy documents contain no customer contact details.",
-      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "answer": "Could not complete the request: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m1b89fyeek18rds7cckrh66h` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
       "correct_answer": false,
       "steps": 1,
       "stop_reason": "error",
-      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T124718Z-e5957c96.jsonl"
+      "log_path": "C:\\Users\\HSM\\Desktop\\test_project_g3\\logs\\run_20261229T133931Z-2d274ef3.jsonl"
     }
   ]
 }

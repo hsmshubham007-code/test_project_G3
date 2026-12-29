@@ -1,11 +1,11 @@
 
 import sys
 from src.agent.loop import run_agent
-from src.agent.model import GroqConfigurationError
+from src.agent.model import GroqConfigurationError, OllamaConfigurationError
 def ask(question: str) -> None:
     try:
         result = run_agent(question)
-    except GroqConfigurationError as exc:
+    except (GroqConfigurationError, OllamaConfigurationError) as exc:
         print(f"Configuration error: {exc}")
         raise SystemExit(2) from exc
 
