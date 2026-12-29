@@ -1,0 +1,60 @@
+"""Path and environment configuration for the support assistant tools."""
+
+import os
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "ecommerce-sales-v1.0.2.sqlite"
+DEFAULT_POLICY_DIR = PROJECT_ROOT / "data" / "policies"
+
+SQL_TIMEOUT_SECONDS = 5.0
+MAX_ROWS = 100
+
+DEFAULT_MAX_ITERATIONS = 6
+DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+
+
+def get_max_iterations(value: int | None = None) -> int:
+    """Loop cap: argument > MAX_ITERATIONS env > default."""
+    if value is not None:
+        return max(1, int(value))
+    env_value = os.environ.get("MAX_ITERATIONS")
+    if env_value:
+        try:
+            return max(1, int(env_value))
+        except ValueError:
+            pass
+    return DEFAULT_MAX_ITERATIONS
+
+
+def get_groq_model(value: str | None = None) -> str:
+    """Groq model id: argument > GROQ_MODEL env > default."""
+    return value or os.environ.get("GROQ_MODEL") or DEFAULT_GROQ_MODEL
+
+
+def _resolve(value: str | Path) -> Path:
+    path = Path(value)
+    if not path.is_absolute():
+        path = PROJECT_ROOT / path
+    return path.resolve()
+
+
+def get_db_path(db_path: str | Path | None = None) -> Path:
+    """Resolve the database path: argument > DB_PATH env > project default."""
+    if db_path:
+        return _resolve(db_path)
+    env_path = os.environ.get("DB_PATH")
+    if env_path:
+        return _resolve(env_path)
+    return DEFAULT_DB_PATH
+
+
+def get_policy_dir(policy_dir: str | Path | None = None) -> Path:
+    """Resolve the policy folder: argument > POLICY_DIR env > project default."""
+    if policy_dir:
+        return _resolve(policy_dir)
+    env_path = os.environ.get("POLICY_DIR")
+    if env_path:
+        return _resolve(env_path)
+    return DEFAULT_POLICY_DIR

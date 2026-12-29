@@ -1,0 +1,4 @@
+sqlglot>=30.0.0
+pypdf>=5.0.0
+groq>=0.37.0
+python-dotenv>=1.0.0
