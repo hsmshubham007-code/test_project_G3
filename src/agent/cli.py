@@ -1,4 +1,4 @@
-"""CLI entry point: ask one question through the agent loop."""
+"""Command line front end. Asks one question and prints the answer."""
 
 import argparse
 import sys

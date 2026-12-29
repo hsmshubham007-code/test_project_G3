@@ -53,11 +53,9 @@ def inspect_schema(
     table_name: str | None = None,
     db_path: str | Path | None = None,
 ) -> dict:
-    """Inspect the database schema.
-
-    Without ``table_name``, describe every table. With one, describe only
-    that table. Raises ValueError for an unknown table.
-    """
+    """Shows what is in the database. Leave ``table_name`` empty for every
+    table, or pass one name to see just that table. Unknown names raise
+    ValueError listing what does exist."""
     tables = list_tables(db_path=db_path)
     if table_name is not None and table_name not in tables:
         raise ValueError(

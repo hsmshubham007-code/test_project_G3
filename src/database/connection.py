@@ -1,7 +1,8 @@
 """Read-only SQLite connections.
 
-Dual-layer protection (from the role-b-test inspiration):
-VFS-level ``mode=ro`` URI plus a verified ``PRAGMA query_only = ON``.
+Two locks on the door: the connection is opened with SQLite's ``mode=ro``
+URI flag, and we check afterwards that ``PRAGMA query_only`` really is on.
+If it isn't, opening the connection fails instead of quietly carrying on.
 """
 
 from contextlib import contextmanager
@@ -16,7 +17,7 @@ def get_read_only_connection(
     db_path: str | Path | None = None,
     timeout: float = SQL_TIMEOUT_SECONDS,
 ) -> sqlite3.Connection:
-    """Open a verified read-only connection to the SQLite database."""
+    """Opens the database read-only, and checks that SQLite agrees it is read-only."""
     target = get_db_path(db_path)
     if not target.exists():
         raise FileNotFoundError(f"Database file not found at: {target}")

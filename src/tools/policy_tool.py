@@ -1,7 +1,7 @@
-"""Tool 2: search policy documents and return relevant passages.
+"""Tool 2: search the policy documents and return relevant passages.
 
-Thin entry point over the policy retrieval engine in ``src.policy``,
-keeping the agent-facing tool surface uniform with the other tools.
+The searching itself lives in ``src.policy``. This module is just the
+tool-shaped door the agent calls.
 """
 
 from src.policy.retriever import search_policies

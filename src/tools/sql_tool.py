@@ -1,8 +1,8 @@
 """Tool 1: run a read-only SQL query against the database.
 
-The query is validated (SELECT-only, whitelisted tables, row cap) before
-execution, then run on a verified read-only connection with a timeout.
-Rejected queries raise SQLValidationError and never execute.
+The query is checked first (SELECT only, known tables, row cap), then run
+on a read-only connection with a timeout. Bad queries raise
+SQLValidationError and never reach the database.
 """
 
 import time
@@ -20,11 +20,8 @@ def run_sql_readonly(
     timeout: float = SQL_TIMEOUT_SECONDS,
     max_rows: int = MAX_ROWS,
 ) -> dict:
-    """Validate and execute one read-only SELECT query.
-
-    Returns {"columns": [...], "rows": [[...]], "row_count": int, "sql": str}
-    where "sql" is the sanitized query that actually ran.
-    """
+    """Checks the query, then runs it. Returns the columns, rows, row count,
+    and the exact SQL that ran (after cleaning and capping)."""
     allowed_tables = {t.lower() for t in list_tables(db_path=db_path)}
     safe_sql = validate_sql(sql, allowed_tables=allowed_tables, max_rows=max_rows)
 

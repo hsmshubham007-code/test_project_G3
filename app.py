@@ -3,6 +3,7 @@ import streamlit as st
 from dotenv import load_dotenv
 from src.agent.loop import run_agent
 from src.agent.model import GroqConfigurationError
+
 load_dotenv()
 
 st.set_page_config(
@@ -12,10 +13,10 @@ st.set_page_config(
 )
 
 st.title("💬 Support Assistant")
-st.caption("Ask questions about orders, sales, or store policies.")
+st.caption("Ask about orders, sales, or the store policies.")
 
-st.sidebar.header("Configuration")
-st.sidebar.info("Uses the local SQLite database and policy documents.")
+st.sidebar.header("Setup")
+st.sidebar.info("Answers come from the local database and the policy folder.")
 st.sidebar.caption(f"Model: {os.getenv('GROQ_MODEL', 'default')}")
 
 if "last_result" not in st.session_state:
@@ -30,7 +31,7 @@ with st.form("question_form"):
         height=120,
     )
     submitted = st.form_submit_button(
-        "Ask Assistant",
+        "Ask",
         type="primary",
         use_container_width=True,
     )
@@ -40,7 +41,7 @@ if submitted:
     st.session_state.last_error = None
 
     if not question.strip():
-        st.warning("Please enter a question first.")
+        st.warning("Type a question first.")
     else:
         with st.spinner("Thinking..."):
             try:

@@ -1,4 +1,10 @@
+
 sqlglot>=30.0.0
 pypdf>=5.0.0
+
 groq>=0.37.0
 python-dotenv>=1.0.0
+pydantic>=2.14.4
+pydantic-evals>=2.85.0
+
+streamlit>=1.69.0

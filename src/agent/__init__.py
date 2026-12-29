@@ -1,4 +1,4 @@
-"""Agent package: bounded tool-calling loop over the three tools."""
+"""The agent loop, and the model it talks to."""
 
 from .loop import AgentResult, run_agent
 from .model import GroqModel, ModelResponse, ToolCall

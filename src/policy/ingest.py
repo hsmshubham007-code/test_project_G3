@@ -46,12 +46,12 @@ def chunk_text(text: str, source: str) -> list[Passage]:
             for start in range(0, len(para), MAX_CHUNK_CHARS):
                 chunks.append(para[start : start + MAX_CHUNK_CHARS])
             continue
-        candidate = f"{current}\n\n{para}" if current else para
-        if len(candidate) > MAX_CHUNK_CHARS and current:
+        joined = f"{current}\n\n{para}" if current else para
+        if len(joined) > MAX_CHUNK_CHARS and current:
             chunks.append(current)
             current = para
         else:
-            current = candidate
+            current = joined
     if current:
         chunks.append(current)
     return [

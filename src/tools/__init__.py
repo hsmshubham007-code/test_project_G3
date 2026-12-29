@@ -1,4 +1,4 @@
-"""The agent's three tools."""
+"""The three tools the agent can call."""
 
 from .policy_tool import search_policies
 from .schema_tool import inspect_schema

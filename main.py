@@ -1,3 +1,9 @@
+"""Run the support assistant.
+
+Give it a question on the command line, or run it with no arguments and
+type questions one at a time.
+"""
+
 import sys
 from src.agent.loop import run_agent
 from src.agent.model import GroqConfigurationError

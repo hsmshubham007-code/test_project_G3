@@ -1,8 +1,8 @@
-"""The bounded agent loop.
+"""The agent loop, in plain terms:
 
-Model picks a tool -> this code runs it -> the result goes back as an
-observation -> the loop continues until the model answers with no tool
-call, or the iteration cap is hit. Every step is logged (JSONL).
+the model asks for a tool, we run it, the result goes back to the model,
+and that repeats until the model has what it needs to answer — or it runs
+out of steps. Everything is written to the run log along the way.
 """
 
 import json
@@ -37,7 +37,8 @@ class AgentResult:
 
 
 def _execute_tool(name: str, arguments: dict, db_path, policy_dir) -> dict:
-    """Run one tool call; every failure becomes an error observation dict."""
+    """Runs one tool call. If anything goes wrong, the problem goes back to
+    the model as an error result instead of crashing the loop."""
     try:
         if name == "inspect_schema":
             return inspect_schema(table_name=arguments.get("table_name"), db_path=db_path)
@@ -72,11 +73,11 @@ def run_agent(
     db_path: str | Path | None = None,
     policy_dir: str | Path | None = None,
 ) -> AgentResult:
-    """Run the bounded tool-calling loop for one question.
+    """Answers one question by looping between the model and the tools.
 
-    ``model`` is any object with ``complete(messages) -> ModelResponse``
-    (a GroqModel for live runs, a scripted fake in tests). When omitted, a
-    live GroqModel is constructed from the environment.
+    ``model`` can be anything with a ``complete(messages)`` method — a real
+    Groq model, or a fake one in tests. Leave it out and a live Groq model
+    is built from the settings in ``.env``.
     """
     if not question or not question.strip():
         raise ValueError("Question cannot be empty.")

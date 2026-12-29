@@ -1,4 +1,4 @@
-"""Append-only JSONL log of every step of every agent run."""
+"""Writes down everything an agent run did, step by step, as JSONL."""
 
 import json
 import uuid
@@ -23,7 +23,7 @@ def _truncate(value: Any) -> Any:
 
 
 class RunLogger:
-    """Writes one JSONL file per run under ``logs/``."""
+    """One log file per run. Defaults to a new file in ``logs/`` each time."""
 
     def __init__(self, log_dir: str | Path | None = None, run_id: str | None = None):
         self.run_id = run_id or (

@@ -1,4 +1,4 @@
-"""TF-IDF passage search over the policy corpus (offline, stdlib only)."""
+"""Searches the policy files with simple TF-IDF scoring. Runs locally."""
 
 import math
 import re
@@ -49,10 +49,10 @@ def search_policies(
     top_k: int = 5,
     policy_dir: str | Path | None = None,
 ) -> dict:
-    """Return the most relevant policy passages for ``query``.
+    """Finds the policy passages closest to ``query``.
 
-    Returns {"query": str, "passages": [{"text", "source", "chunk_id",
-    "score"}], "total_chunks": int}. No match yields an empty passages list.
+    Each hit has its text and score, the file it came from, and a chunk id.
+    If nothing matches, the list is just empty.
     """
     if not query or not query.strip():
         raise ValueError("Policy search query cannot be empty.")

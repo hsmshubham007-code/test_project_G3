@@ -1,8 +1,8 @@
-"""Validation of candidate SQL before it ever executes.
+"""Checks a query before it runs.
 
-Rules: exactly one SELECT-family statement, no mutations anywhere in the
-AST, no dangerous functions, only whitelisted tables, result capped at
-``max_rows``. Anything else is rejected here — before execution.
+Only a single SELECT is allowed through: no writes anywhere in the query,
+no dangerous functions, only tables we know about, and the result is
+capped at ``max_rows`` rows. Anything else is stopped here.
 """
 
 import re
@@ -45,7 +45,7 @@ ALLOWED_STATEMENT_TYPES = (exp.Select, exp.Union, exp.Intersect, exp.Except)
 
 
 class SQLValidationError(ValueError):
-    """Raised when a candidate query fails safety validation."""
+    """The query is not safe to run. The message says why."""
 
 
 def clean_sql(raw_output: str) -> str:
@@ -63,7 +63,7 @@ def validate_sql(
     allowed_tables: set[str] | None = None,
     max_rows: int = MAX_ROWS,
 ) -> str:
-    """Return a sanitized, capped read-only query or raise SQLValidationError."""
+    """Checks the SQL and hands back the version that is safe to run, with the row cap applied."""
     sql = clean_sql(sql or "")
     if not sql.strip():
         raise SQLValidationError("SQL query cannot be empty.")
