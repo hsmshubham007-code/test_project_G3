@@ -1,9 +1,3 @@
-"""Checks a query before it runs.
-
-Only a single SELECT is allowed through: no writes anywhere in the query,
-no dangerous functions, only tables we know about, and the result is
-capped at ``max_rows`` rows. Anything else is stopped here.
-"""
 
 import re
 
@@ -45,11 +39,10 @@ ALLOWED_STATEMENT_TYPES = (exp.Select, exp.Union, exp.Intersect, exp.Except)
 
 
 class SQLValidationError(ValueError):
-    """The query is not safe to run. The message says why."""
+    """Raised when a candidate query fails safety validation."""
 
 
 def clean_sql(raw_output: str) -> str:
-    """Strip markdown code fences if the model ignores formatting rules."""
     if not raw_output:
         return ""
     match = re.search(r"```(?:sql)?\s*([\s\S]*?)\s*```", raw_output, flags=re.IGNORECASE)
@@ -63,7 +56,6 @@ def validate_sql(
     allowed_tables: set[str] | None = None,
     max_rows: int = MAX_ROWS,
 ) -> str:
-    """Checks the SQL and hands back the version that is safe to run, with the row cap applied."""
     sql = clean_sql(sql or "")
     if not sql.strip():
         raise SQLValidationError("SQL query cannot be empty.")
@@ -87,7 +79,6 @@ def validate_sql(
 
     if isinstance(query, FORBIDDEN_NODES) or not isinstance(query, ALLOWED_STATEMENT_TYPES):
         raise SQLValidationError(
-            "Only a single read-only SELECT query is allowed; "
             f"statement type '{type(query).__name__}' is rejected."
         )
 

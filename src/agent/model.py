@@ -1,8 +1,3 @@
-"""Talks to Groq and turns its replies into simple objects the loop can use.
-
-Tests swap in a fake model, so running the test suite needs no API key.
-The ``groq`` package is only imported when a live model is actually created.
-"""
 
 import json
 import os
@@ -92,7 +87,7 @@ class ModelResponse:
 
 
 class GroqConfigurationError(RuntimeError):
-    """Groq is not set up properly — usually a missing API key."""
+    """Raised when the Groq client cannot be configured (e.g. no API key)."""
 
 
 def _load_dotenv() -> None:
@@ -105,7 +100,7 @@ def _load_dotenv() -> None:
 
 
 class GroqModel:
-    """The real model, talking to Groq."""
+    """Live model backed by the Groq chat-completions tool-calling API."""
 
     def __init__(self, api_key: str | None = None, model: str | None = None, client=None):
         _load_dotenv()

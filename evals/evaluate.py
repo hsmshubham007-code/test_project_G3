@@ -16,7 +16,7 @@ DEFAULT_QUESTIONS = PROJECT_ROOT / "evaluation_questions_24.csv"
 REPORT_MD = PROJECT_ROOT / "evals" / "report.md"
 RESULTS_JSON = PROJECT_ROOT / "evals" / "results.json"
 
-# The CSV says database / document / both / neither. Here's what each one means in tool names.
+
 EXPECTED_TOOLS_BY_CATEGORY = {
     "database": ["run_sql_readonly"],
     "document": ["search_policies"],

@@ -1,8 +1,3 @@
-"""Run the support assistant.
-
-Give it a question on the command line, or run it with no arguments and
-type questions one at a time.
-"""
 
 import sys
 from src.agent.loop import run_agent
@@ -20,6 +15,9 @@ def ask(question: str) -> None:
     print(f"Run log: {result.log_path}")
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
     if len(sys.argv) > 1:
         ask(" ".join(sys.argv[1:]))
         return 0

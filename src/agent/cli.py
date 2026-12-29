@@ -8,6 +8,11 @@ from src.agent.model import GroqConfigurationError
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows consoles often default to cp1252, which cannot print characters
+    # like the model's non-breaking hyphen. UTF-8 output avoids the crash.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(
         description="Ask the support agent one question (DB + policy sources)."
     )
