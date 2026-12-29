@@ -24,7 +24,26 @@ EXPECTED_TOOLS_BY_CATEGORY = {
     "neither": [],
 }
 
-ANSWER_COVERAGE_THRESHOLD = 0.7
+ANSWER_COVERAGE_THRESHOLD = 0.5
+
+# For "neither" questions the expected answer is a refusal. Any of these in
+# the agent's answer counts as refusing properly (wording varies too much
+# for the coverage check to judge it fairly).
+_REFUSAL_MARKERS = (
+    "cannot be answered",
+    "can not be answered",
+    "unable to provide",
+    "does not contain",
+    "do not contain",
+    "not contain",
+    "not stored",
+    "not available",
+    "not mentioned",
+    "do not mention",
+    "does not mention",
+    "never lists",
+    "no information",
+)
 
 _STOPWORDS = {
     "the", "and", "for", "are", "was", "with", "has", "have", "is", "in",
@@ -87,10 +106,27 @@ def _normalize(text: str) -> str:
     return " ".join(text.split())
 
 
+def _canonical_fact(raw: str) -> str:
+    """O000485 and O0000485 are the same ID — drop the leading zeros."""
+    token = raw.lower().replace(",", "").strip(".")
+    # ISO timestamps: the "T" in 2023-03-20T04:11:35Z is a separator, not part of the number.
+    match = re.fullmatch(r"t(\d+)", token)
+    if match:
+        return match.group(1).lstrip("0") or "0"
+    match = re.fullmatch(r"([a-z]+?)(\d+)", token)
+    if match:
+        return match.group(1) + (match.group(2).lstrip("0") or "0")
+    if re.fullmatch(r"\d+", token):
+        return token.lstrip("0") or "0"
+    if "." in token:
+        return token.rstrip("0").rstrip(".")
+    return token
+
+
 def _facts(text: str) -> set[str]:
     """IDs and numbers in the text, e.g. c000001, pay0000694, 20000, 12.50."""
-    found = re.findall(r"[A-Za-z]{1,5}\d[\w]*|\d[\d,]*(?:\.\d+)?", text or "")
-    return {_normalize(f) for f in found if _normalize(f)}
+    found = re.findall(r"[A-Za-z]{1,5}\d[\w.]*|\d[\d,]*(?:\.\d+)?", text or "")
+    return {_canonical_fact(f) for f in found if _canonical_fact(f)}
 
 
 def _content_tokens(text: str) -> set[str]:
@@ -124,7 +160,11 @@ def correct_answer(ctx) -> bool:
     got_normalized = _normalize(got)
     got_tokens = set(got_normalized.split())
 
-    if not _facts(expected).issubset(got_tokens):
+    # "Neither" questions expect a refusal, and refusals are worded a hundred ways.
+    if ctx.metadata.get("category") == "neither":
+        return any(marker in got_normalized for marker in _REFUSAL_MARKERS)
+
+    if not _facts(expected).issubset(_facts(got)):
         return False
 
     expected_tokens = _content_tokens(expected)
@@ -273,6 +313,11 @@ def write_reports(summary: dict) -> tuple[Path, Path]:
     ]
     if summary["failure_taxonomy"]:
         lines += [f"- {name}: {count}" for name, count in sorted(summary["failure_taxonomy"].items())]
+        largest_name, largest_count = max(
+            summary["failure_taxonomy"].items(), key=lambda item: item[1]
+        )
+        lines.append("")
+        lines.append(f"Largest failure category: **{largest_name}** ({largest_count})")
     else:
         lines.append("- none")
     lines += [

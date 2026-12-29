@@ -110,6 +110,60 @@ class AgentLoopTests(unittest.TestCase):
         self.assertEqual(result.stop_reason, "answered")
         self.assertIn("not allowed", result.answer)
 
+    def test_failed_query_corrected_from_database_error_first_demo(self):
+        # Demo 1: wrong column name -> real SQLite error -> corrected query succeeds.
+        def correct_it(messages, _idx):
+            contents = " ".join(m.get("content", "") for m in messages)
+            self.assertIn("no such column", contents)
+            return tool(
+                "run_sql_readonly",
+                {"sql": "SELECT COUNT(*) AS n, SUM(price) AS total FROM products"},
+                "c2",
+            )
+
+        def finish(messages, _idx):
+            contents = " ".join(m.get("content", "") for m in messages)
+            self.assertIn("150", contents)
+            return final("There are 150 products.")
+
+        result = self.run_loop(
+            [
+                tool("run_sql_readonly", {"sql": "SELECT pric FROM products"}, "c1"),
+                correct_it,
+                finish,
+            ],
+            question="How many products are there?",
+        )
+        self.assertEqual(result.stop_reason, "answered")
+        self.assertIn("150", result.answer)
+
+    def test_failed_query_corrected_from_database_error_second_demo(self):
+        # Demo 2: another wrong column -> database error -> corrected query succeeds.
+        def correct_it(messages, _idx):
+            contents = " ".join(m.get("content", "") for m in messages)
+            self.assertIn("no such column", contents)
+            return tool(
+                "run_sql_readonly",
+                {"sql": "SELECT name FROM products ORDER BY id LIMIT 3"},
+                "c2",
+            )
+
+        def finish(messages, _idx):
+            contents = " ".join(m.get("content", "") for m in messages)
+            self.assertIn("Product 1", contents)
+            return final("The first products are Product 1, Product 2 and Product 3.")
+
+        result = self.run_loop(
+            [
+                tool("run_sql_readonly", {"sql": "SELECT nam FROM products"}, "c1"),
+                correct_it,
+                finish,
+            ],
+            question="Name the first three products",
+        )
+        self.assertEqual(result.stop_reason, "answered")
+        self.assertIn("Product 1", result.answer)
+
     def test_unknown_tool_becomes_observation(self):
         def after_unknown(messages, _idx):
             contents = " ".join(m.get("content", "") for m in messages)
@@ -130,6 +184,43 @@ class AgentLoopTests(unittest.TestCase):
     def test_empty_question_rejected(self):
         with self.assertRaises(ValueError):
             run_agent("   ", model=ScriptedModel([final("x")]))
+
+
+class GroqRetryTests(unittest.TestCase):
+    def _model_with_failures(self, failures):
+        from types import SimpleNamespace as NS
+
+        from src.agent.model import GroqModel
+
+        calls = {"n": 0}
+
+        def create(**_kwargs):
+            calls["n"] += 1
+            if calls["n"] <= failures:
+                raise RuntimeError("429 rate limit reached")
+            return NS(choices=[NS(message=NS(content="ok", tool_calls=None))])
+
+        client = NS(chat=NS(completions=NS(create=create)))
+        return GroqModel(client=client), calls
+
+    def test_rate_limit_is_retried_then_succeeds(self):
+        from unittest.mock import patch
+
+        model, calls = self._model_with_failures(2)
+        with patch("src.agent.model.time.sleep") as mock_sleep:
+            response = model.complete([{"role": "user", "content": "hi"}])
+        self.assertEqual(response.content, "ok")
+        self.assertEqual(calls["n"], 3)
+        self.assertEqual([c.args[0] for c in mock_sleep.call_args_list], [20, 40])
+
+    def test_persistent_rate_limit_eventually_raises(self):
+        from unittest.mock import patch
+
+        model, calls = self._model_with_failures(99)
+        with patch("src.agent.model.time.sleep"):
+            with self.assertRaises(RuntimeError):
+                model.complete([{"role": "user", "content": "hi"}])
+        self.assertEqual(calls["n"], 3)
 
 
 if __name__ == "__main__":

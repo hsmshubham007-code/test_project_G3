@@ -1,6 +1,7 @@
 
 import json
 import os
+import time
 from dataclasses import dataclass, field
 
 from src.config import get_groq_model
@@ -122,14 +123,25 @@ class GroqModel:
             ) from exc
         self.client = groq.Groq(api_key=api_key)
 
+    def _create_with_retry(self, messages: list[dict], attempts: int = 3):
+        """Calls Groq, waiting and retrying if it answers 429 (rate limited)."""
+        for attempt in range(attempts):
+            try:
+                return self.client.chat.completions.create(
+                    model=self.model,
+                    messages=messages,
+                    tools=TOOL_SCHEMAS,
+                    tool_choice="auto",
+                    temperature=0.0,
+                )
+            except Exception as exc:
+                is_rate_limit = "429" in str(exc) or "rate limit" in str(exc).lower()
+                if not is_rate_limit or attempt == attempts - 1:
+                    raise
+                time.sleep(20 * (attempt + 1))
+
     def complete(self, messages: list[dict]) -> ModelResponse:
-        completion = self.client.chat.completions.create(
-            model=self.model,
-            messages=messages,
-            tools=TOOL_SCHEMAS,
-            tool_choice="auto",
-            temperature=0.0,
-        )
+        completion = self._create_with_retry(messages)
         message = completion.choices[0].message
         tool_calls: list[ToolCall] = []
         for call in getattr(message, "tool_calls", None) or []:

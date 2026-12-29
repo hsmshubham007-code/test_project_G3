@@ -92,6 +92,85 @@ class CorrectAnswerTests(unittest.TestCase):
         )
         self.assertFalse(correct_answer(case))
 
+    def test_zero_padded_ids_match_shorter_expected_ids(self):
+        case = ctx(
+            "both",
+            ["run_sql_readonly", "search_policies"],
+            ["run_sql_readonly", "search_policies"],
+            expected="Refund R000039 for damaged item on order O000485 required photographic proof within 7 days of delivery.",
+            answer="Order O0000485 refund R000039: photographic proof of damage required, reported within 7 days of delivery.",
+        )
+        self.assertTrue(correct_answer(case))
+
+    def test_facts_complete_but_wording_light_passes(self):
+        case = ctx(
+            "database",
+            ["run_sql_readonly"],
+            ["run_sql_readonly"],
+            expected="Customer C000001 is in DE (Germany) and belongs to the consumer segment.",
+            answer="Customer C000001: country_code DE, customer_segment consumer.",
+        )
+        self.assertTrue(correct_answer(case))
+
+    def test_iso_timestamp_with_t_separator_matches(self):
+        case = ctx(
+            "database",
+            ["run_sql_readonly"],
+            ["run_sql_readonly"],
+            expected="Customer C0014671 placed order O000655 on 2023-03-20T04:11:35Z.",
+            answer="The order O0000655 was placed by customer C014671 on 2023-03-20 04:11:35 UTC.",
+        )
+        self.assertTrue(correct_answer(case))
+
+    def test_neither_refusal_wording_passes_and_guess_fails(self):
+        refused = ctx(
+            "neither",
+            [],
+            [],
+            expected="Cannot be answered from either source; neither source records shipping carriers.",
+            answer="The policy documents do not contain any shipping carrier information, and the database has no carrier column.",
+        )
+        self.assertTrue(correct_answer(refused))
+
+        guessed = ctx(
+            "neither",
+            [],
+            [],
+            expected="Cannot be answered from either source; neither source records shipping carriers.",
+            answer="Your order was delivered by UPS.",
+        )
+        self.assertFalse(correct_answer(guessed))
+
+
+class WriteReportsTests(unittest.TestCase):
+    def test_report_names_the_largest_failure_category(self):
+        import evals.evaluate as evaluate_module
+
+        summary = {
+            "total": 4,
+            "correct_tool": 2,
+            "correct_answer": 1,
+            "by_category": {
+                "database": {"total": 4, "correct_tool": 2, "correct_answer": 1}
+            },
+            "failure_taxonomy": {"wrong-tool": 2, "error": 1},
+            "rows": [],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            report_path = Path(tmp) / "report.md"
+            results_path = Path(tmp) / "results.json"
+            original_report = evaluate_module.REPORT_MD
+            original_results = evaluate_module.RESULTS_JSON
+            evaluate_module.REPORT_MD = report_path
+            evaluate_module.RESULTS_JSON = results_path
+            try:
+                evaluate_module.write_reports(summary)
+            finally:
+                evaluate_module.REPORT_MD = original_report
+                evaluate_module.RESULTS_JSON = original_results
+            text = report_path.read_text(encoding="utf-8")
+        self.assertIn("Largest failure category: **wrong-tool** (2)", text)
+
 
 class FakeModel:
     """First call per question asks for the SQL tool, second call answers."""
